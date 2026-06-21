@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>VELORA — Daily Routine & Habit Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#E11D48">
+</head>
+<body class="theme-rose">
+
+  <!-- ============ SPLASH SCREEN ============ -->
+  <section id="splash" class="screen splash-screen active">
+    <div class="splash-content">
+      <img src="icon-512.png" alt="VELORA mark" class="splash-mark">
+      <h1 class="splash-logo">VELORA</h1>
+      <p class="splash-tagline">Daily Routine &amp; Habit Tracker</p>
+      <div class="splash-loader"><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <!-- ============ ONBOARDING ============ -->
+  <section id="onboarding" class="screen onboarding-screen">
+    <div class="onboard-card">
+      <p class="onboard-eyebrow">Step <span id="stepNum">1</span> of 3</p>
+      <div class="onboard-progress"><span id="onboardProgressBar"></span></div>
+
+      <!-- Step 1: Name -->
+      <div class="onboard-step active" data-step="1">
+        <h2 class="onboard-title">What should we call you?</h2>
+        <p class="onboard-sub">This name shows up across your Velora space.</p>
+        <input type="text" id="inputName" class="onboard-input" placeholder="Your name" autocomplete="off">
+        <button class="btn-primary onboard-next" data-next="2">Continue</button>
+      </div>
+
+      <!-- Step 2: DOB -->
+      <div class="onboard-step" data-step="2">
+        <h2 class="onboard-title">When's your birthday?</h2>
+        <p class="onboard-sub">We'll use this to personalize your journey.</p>
+        <input type="date" id="inputDob" class="onboard-input" autocomplete="off">
+        <div class="onboard-btn-row">
+          <button class="btn-ghost onboard-back" data-back="1">Back</button>
+          <button class="btn-primary onboard-next" data-next="3">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Color -->
+      <div class="onboard-step" data-step="3">
+        <h2 class="onboard-title">Pick your signature color</h2>
+        <p class="onboard-sub">This colors your profile mark across the app.</p>
+        <div class="color-grid" id="colorGrid"></div>
+        <div class="profile-preview">
+          <span class="profile-pill" id="profilePreview">?</span>
+          <span class="profile-preview-name" id="profilePreviewName">Your mark</span>
+        </div>
+        <div class="onboard-btn-row">
+          <button class="btn-ghost onboard-back" data-back="2">Back</button>
+          <button class="btn-primary" id="finishOnboarding">Enter Velora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAIN APP ============ -->
+  <section id="mainApp" class="screen main-screen">
+    <header class="topbar">
+      <button class="profile-mark" id="profileMark" title="Set your mood">A</button>
+      <div class="topbar-center">
+        <h1 class="brand-mark">VELORA</h1>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="themeBtn" title="Theme">🎨</button>
+        <button class="icon-btn" id="calendarBtn" title="Calendar">📅</button>
+      </div>
+    </header>
+
+    <p class="date-line"><span id="dateToday"></span></p>
+
+    <div class="overall-wrap">
+      <div class="overall-ring" id="overallRing">
+        <svg viewBox="0 0 120 120" class="ring-svg">
+          <circle cx="60" cy="60" r="52" class="ring-bg"></circle>
+          <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"></circle>
+        </svg>
+        <div class="overall-text">
+          <span class="overall-pct" id="overallPct">0%</span>
+          <span class="overall-label">today</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="habits-head">
+      <h2>Your routines</h2>
+      <button class="add-fab" id="addHabitBtn" title="Add a routine">+</button>
+    </div>
+
+    <div class="habits-list" id="habitsList">
+      <!-- habit cards injected by JS -->
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <p class="empty-glyph">✦</p>
+      <p class="empty-title">No routines yet</p>
+      <p class="empty-sub">Tap the + above to start your first one.</p>
+    </div>
+
+    <button class="reward-btn" id="rewardBtn">
+      <span class="reward-btn-icon">🏆</span>
+      <span>Rewards &amp; streaks</span>
+      <span class="reward-btn-arrow">→</span>
+    </button>
+
+    <footer class="velora-footer">
+      <img src="icon-192.png" alt="VELORA" class="footer-mark">
+      <p class="footer-tagline">VELORA — build your days, one habit at a time.</p>
+      <div class="footer-links">
+        <a href="https://instagram.com/thanush_vijayakumar_2k8" target="_blank" rel="noopener" title="Instagram" class="footer-link">📷</a>
+        <a href="https://github.com/thanush-2008" target="_blank" rel="noopener" title="GitHub" class="footer-link">💻</a>
+        <a href="https://www.linkedin.com/in/thanush-vijayakumar2k/" target="_blank" rel="noopener" title="LinkedIn" class="footer-link">🔗</a>
+        <a href="mailto:thanushvijayakumar2k8@gmail.com" title="Email" class="footer-link">✉️</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ CALENDAR PAGE ============ -->
+  <section id="calendarPage" class="screen calendar-screen">
+    <header class="subpage-bar">
+      <button class="icon-btn back-btn" id="calBackBtn">←</button>
+      <h2>Calendar</h2>
+      <div class="year-switch">
+        <button class="year-chip active" data-year="2026">2026</button>
+        <button class="year-chip" data-year="2027">2027</button>
+      </div>
+    </header>
+    <div class="cal-legend">
+      <span><i class="dot dot-red"></i> &lt; 50%</span>
+      <span><i class="dot dot-yellow"></i> &lt; 75%</span>
+      <span><i class="dot dot-green"></i> &ge; 90%</span>
+    </div>
+    <div class="year-grid" id="yearGrid"></div>
+
+    <footer class="velora-footer">
+      <img src="icon-192.png" alt="VELORA" class="footer-mark">
+      <p class="footer-tagline">VELORA — build your days, one habit at a time.</p>
+      <div class="footer-links">
+        <a href="https://instagram.com/thanush_vijayakumar_2k8" target="_blank" rel="noopener" title="Instagram" class="footer-link">📷</a>
+        <a href="https://github.com/thanush-2008" target="_blank" rel="noopener" title="GitHub" class="footer-link">💻</a>
+        <a href="https://www.linkedin.com/in/thanush-vijayakumar2k/" target="_blank" rel="noopener" title="LinkedIn" class="footer-link">🔗</a>
+        <a href="mailto:thanushvijayakumar2k8@gmail.com" title="Email" class="footer-link">✉️</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ REWARDS PAGE ============ -->
+  <section id="rewardsPage" class="screen rewards-screen">
+    <header class="subpage-bar">
+      <button class="icon-btn back-btn" id="rewardBackBtn">←</button>
+      <h2>Rewards</h2>
+      <button class="streak-pill" id="streakPill">
+        <span>🔥</span><span id="streakCount">0</span>
+      </button>
+    </header>
+
+    <div class="streak-strip-wrap">
+      <p class="section-label">This month's streak</p>
+      <div class="streak-strip" id="streakStrip"></div>
+    </div>
+
+    <div class="weekly-streak-wrap">
+      <p class="section-label">This month's weeks</p>
+      <div class="weekly-streak-grid" id="weeklyStreakWrap"></div>
+    </div>
+
+    <p class="section-label">Badges earned</p>
+    <div class="badge-grid" id="badgeGrid"></div>
+
+    <p class="section-label">Weekly rewards</p>
+    <div class="badge-grid" id="weeklyBadgeGrid"></div>
+
+    <footer class="velora-footer">
+      <img src="icon-192.png" alt="VELORA" class="footer-mark">
+      <p class="footer-tagline">VELORA — build your days, one habit at a time.</p>
+      <div class="footer-links">
+        <a href="https://instagram.com/thanush_vijayakumar_2k8" target="_blank" rel="noopener" title="Instagram" class="footer-link">📷</a>
+        <a href="https://github.com/thanush-2008" target="_blank" rel="noopener" title="GitHub" class="footer-link">💻</a>
+        <a href="https://www.linkedin.com/in/thanush-vijayakumar2k/" target="_blank" rel="noopener" title="LinkedIn" class="footer-link">🔗</a>
+        <a href="mailto:thanushvijayakumar2k8@gmail.com" title="Email" class="footer-link">✉️</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ DAY DETAIL PAGE ============ -->
+  <section id="dayDetailPage" class="screen day-detail-screen">
+    <header class="subpage-bar">
+      <button class="icon-btn back-btn" id="dayDetailBackBtn">←</button>
+      <h2 id="dayDetailDate">Day</h2>
+    </header>
+    <div class="day-detail-summary">
+      <span class="day-detail-pct" id="dayDetailPct">0%</span>
+      <span class="mood-chip" id="dayDetailMood"></span>
+    </div>
+    <div id="dayDetailList"></div>
+
+    <footer class="velora-footer">
+      <img src="icon-192.png" alt="VELORA" class="footer-mark">
+      <p class="footer-tagline">VELORA — build your days, one habit at a time.</p>
+      <div class="footer-links">
+        <a href="https://instagram.com/thanush_vijayakumar_2k8" target="_blank" rel="noopener" title="Instagram" class="footer-link">📷</a>
+        <a href="https://github.com/thanush-2008" target="_blank" rel="noopener" title="GitHub" class="footer-link">💻</a>
+        <a href="https://www.linkedin.com/in/thanush-vijayakumar2k/" target="_blank" rel="noopener" title="LinkedIn" class="footer-link">🔗</a>
+        <a href="mailto:thanushvijayakumar2k8@gmail.com" title="Email" class="footer-link">✉️</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ WEEK DETAIL PAGE ============ -->
+  <section id="weekDetailPage" class="screen week-detail-screen">
+    <header class="subpage-bar">
+      <button class="icon-btn back-btn" id="weekDetailBackBtn">←</button>
+      <h2 id="weekDetailRange">Week</h2>
+    </header>
+    <div class="week-detail-card">
+      <p class="week-detail-tier" id="weekDetailTier"></p>
+      <p class="week-detail-pct" id="weekDetailPct">0%</p>
+      <p class="week-detail-sub">Average completion</p>
+    </div>
+    <div class="week-stats-grid">
+      <div class="week-stat">
+        <span class="week-stat-num" id="weekDetailTotal">0</span>
+        <span class="week-stat-label">Total tasks</span>
+      </div>
+      <div class="week-stat">
+        <span class="week-stat-num" id="weekDetailDone">0</span>
+        <span class="week-stat-label">Completed</span>
+      </div>
+      <div class="week-stat">
+        <span class="week-stat-num" id="weekDetailUndone">0</span>
+        <span class="week-stat-label">Missed</span>
+      </div>
+    </div>
+
+    <footer class="velora-footer">
+      <img src="icon-192.png" alt="VELORA" class="footer-mark">
+      <p class="footer-tagline">VELORA — build your days, one habit at a time.</p>
+      <div class="footer-links">
+        <a href="https://instagram.com/thanush_vijayakumar_2k8" target="_blank" rel="noopener" title="Instagram" class="footer-link">📷</a>
+        <a href="https://github.com/thanush-2008" target="_blank" rel="noopener" title="GitHub" class="footer-link">💻</a>
+        <a href="https://www.linkedin.com/in/thanush-vijayakumar2k/" target="_blank" rel="noopener" title="LinkedIn" class="footer-link">🔗</a>
+        <a href="mailto:thanushvijayakumar2k8@gmail.com" title="Email" class="footer-link">✉️</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ THEME SHEET ============ -->
+  <div class="sheet-backdrop" id="themeBackdrop"></div>
+  <div class="theme-sheet" id="themeSheet">
+    <p class="sheet-title">Choose your theme</p>
+    <button class="theme-option" data-theme="rose">
+      <span class="theme-swatch swatch-rose"></span>
+      <span class="theme-option-label">Velora Rose 🌸</span>
+      <span class="theme-check">✓</span>
+    </button>
+    <button class="theme-option" data-theme="dark">
+      <span class="theme-swatch swatch-dark"></span>
+      <span class="theme-option-label">Velora Dark Premium 🖤</span>
+      <span class="theme-check">✓</span>
+    </button>
+  </div>
+
+  <!-- ============ MOOD SHEET ============ -->
+  <div class="sheet-backdrop" id="moodBackdrop"></div>
+  <div class="theme-sheet" id="moodSheet">
+    <p class="sheet-title">How are you feeling today?</p>
+    <div class="mood-grid">
+      <button class="mood-option" data-mood="great"><span class="mood-emoji">😄</span><span>Great</span></button>
+      <button class="mood-option" data-mood="good"><span class="mood-emoji">🙂</span><span>Good</span></button>
+      <button class="mood-option" data-mood="okay"><span class="mood-emoji">😐</span><span>Okay</span></button>
+      <button class="mood-option" data-mood="low"><span class="mood-emoji">😔</span><span>Low</span></button>
+      <button class="mood-option" data-mood="bad"><span class="mood-emoji">😢</span><span>Bad</span></button>
+    </div>
+    <p class="mood-note">Resets to your profile mark next day — but always saved in that day's history.</p>
+  </div>
+
+  <!-- ============ ADD HABIT SHEET ============ -->
+  <div class="sheet-backdrop" id="habitBackdrop"></div>
+  <div class="habit-sheet" id="habitSheet">
+    <p class="sheet-title">New routine</p>
+    <input type="text" id="habitTitleInput" class="onboard-input" placeholder="e.g. Morning Workout">
+    <div class="onboard-btn-row">
+      <button class="btn-ghost" id="habitCancelBtn">Cancel</button>
+      <button class="btn-primary" id="habitSaveBtn">Add routine</button>
+    </div>
+  </div>
+
+  <!-- ============ ADD SUBTASK SHEET ============ -->
+  <div class="sheet-backdrop" id="subBackdrop"></div>
+  <div class="habit-sheet" id="subSheet">
+    <p class="sheet-title">New task</p>
+    <input type="text" id="subTitleInput" class="onboard-input" placeholder="e.g. Drink water">
+    <div class="onboard-btn-row">
+      <button class="btn-ghost" id="subCancelBtn">Cancel</button>
+      <button class="btn-primary" id="subSaveBtn">Add task</button>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
